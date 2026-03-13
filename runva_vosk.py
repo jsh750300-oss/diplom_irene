@@ -116,7 +116,6 @@ if __name__ == "__main__":
                 if rec.AcceptWaveform(data):
 
                     recognized_data = rec.Result()
-                    print(recognized_data)
 
                     #print("1",recognized_data)
 
