@@ -7,7 +7,10 @@ import sys
 import logging
 import json
 
-from vacore import VACore
+# from vacore import VACore
+
+#*
+from StemmerProc import StemmerProcessor
 
 mic_blocked = False
 
@@ -95,10 +98,16 @@ if __name__ == "__main__":
             rec = vosk.KaldiRecognizer(model, args.samplerate)
 
             # initing core
-            core = VACore()
+            # core = VACore()
             #core.init_plugin("core")
             #core.init_plugins(["core"])
-            core.init_with_plugins()
+            # core.init_with_plugins()
+
+            #3*
+            nlp = StemmerProcessor()
+
+            # nlp.load_apps("apps.json")
+            # nlp.build_stem(core.commands, nlp.apps_data)
 
             #core.play_wav('timer/Sounds/Loud beep.wav')
 
@@ -107,6 +116,7 @@ if __name__ == "__main__":
                 if rec.AcceptWaveform(data):
 
                     recognized_data = rec.Result()
+                    print(recognized_data)
 
                     #print("1",recognized_data)
 
@@ -115,9 +125,10 @@ if __name__ == "__main__":
                     #print(recognized_data)
                     voice_input_str = recognized_data["text"]
 
-
                     if voice_input_str != "":
-                        core.run_input_str(voice_input_str,block_mic)
+                        #*
+                        nlp.parse_norm(voice_input_str)
+                        # core.run_input_str(voice_input_str,block_mic)
 
 
                         mic_blocked = False
@@ -125,7 +136,7 @@ if __name__ == "__main__":
                 else:
                     #print("2",rec.PartialResult())
                     pass
-                core._update_timers()
+                # core._update_timers()
 
 
                 if dump_fn is not None:

@@ -1,0 +1,31 @@
+{
+    "calculator": {
+        "keywords": [
+            "калькулятор"
+        ],
+        "executable": "calc",
+        "process_name": "CalculatorApp.exe",
+        "window_title": "Калькулятор"
+    },
+    "paint": {
+        "keywords": [
+            "паинт",
+            "пайнт",
+            "пэинт",
+            "пэйнт",
+            "paint",
+            "рисовалку"
+        ],
+        "executable": "mspaint",
+        "process_name": "Mspaint.exe",
+        "window_title": "Paint"
+    },
+    "проводник": {
+        "keywords": [
+            "проводник"
+        ],
+        "executable": "C:\\Windows\\explorer.exe",
+        "process_name": "explorer.exe",
+        "window_title": "проводник"
+    }
+}

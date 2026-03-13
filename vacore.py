@@ -120,6 +120,7 @@ class VACore(JaaCore):
 
     def init_with_plugins(self):
         self.init_plugins(["core"])
+
         self.display_init_info()
 
         self.setup_assistant_voice()
@@ -247,6 +248,7 @@ class VACore(JaaCore):
             return text
         else:
             return self.normalizers[self.normalization_engine][1](self, text)
+
 
     def play_voice_assistant_speech(self,text_to_speech:str):
         self.lastSay = text_to_speech
