@@ -7,18 +7,18 @@ sounddevice~=0.5.5
 soundfile~=0.13.1
 pyautogui~=0.9.54
 requests~=2.32.5
-numpy
+numpy~=1.24.3
 audioplayer~=0.6
 python-dateutil~=2.6.0
 gradio~=3.28.3
 fsspec==2023.1.0
 elevenlabs==1.0.3
 pycaw~=0.3.0
-pywin32>=306
-mss>=9.0.1
-Pillow>=10.0.0
-screen-brightness-control>=0.8.0
-ollama>=0.4.0
+pywin32~=306
+mss~=9.0.1
+Pillow~=10.0.0
+screen-brightness-control~=0.8.0
+ollama~=0.4.0
 
 psutil~=7.2.2
 uvicorn~=0.40.0
