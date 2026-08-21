@@ -13,14 +13,14 @@ python-dateutil~=2.6.0
 gradio~=3.28.3
 fsspec==2023.1.0
 elevenlabs==1.0.3
-pycaw~=0.3.0
-pywin32~=306
+pycaw
+pywin32>=306
 mss~=9.0.1
-Pillow~=10.0.0
-screen-brightness-control~=0.8.0
+Pillow>=10.0.0
+screen-brightness-control>=0.8.0
 ollama~=0.4.0
 
-psutil~=7.2.2
+psutil>=7.2.2
 uvicorn~=0.40.0
 fastapi~=0.129.0
 starlette~=0.52.1
