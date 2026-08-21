@@ -1,5 +1,5 @@
 {
-    "calculator": {
+    "Калькулятор": {
         "keywords": [
             "калькулятор"
         ],
@@ -7,7 +7,7 @@
         "process_name": "CalculatorApp.exe",
         "window_title": "Калькулятор"
     },
-    "paint": {
+    "Paint": {
         "keywords": [
             "паинт",
             "пайнт",
@@ -27,5 +27,90 @@
         "executable": "C:\\Windows\\explorer.exe",
         "process_name": "explorer.exe",
         "window_title": "проводник"
+    },
+    "Chrome": {
+        "keywords": [
+            "браузер",
+            "в приложение битка",
+            "хром"
+        ],
+        "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "process_name": "chrome.exe",
+        "window_title": "Chrome"
+    },
+    "Word": {
+        "keywords": [
+            "борт",
+            "ворд"
+        ],
+        "executable": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+        "process_name": "WINWORD.EXE",
+        "window_title": "Word"
+    },
+    "Параметры": {
+        "keywords": [
+            "параметры",
+            "настройки"
+        ],
+        "executable": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+        "process_name": "ApplicationFrameHost.exe",
+        "window_title": "Параметры"
+    },
+    "Календарь": {
+        "keywords": [
+            "календарь"
+        ],
+        "executable": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+        "process_name": "ApplicationFrameHost.exe",
+        "window_title": "Календарь"
+    },
+    "Фотографии": {
+        "keywords": [
+            "галерея",
+            "фотографии"
+        ],
+        "executable": "C:\\Program Files\\WindowsApps\\Microsoft.Windows.Photos_2026.11050.1001.0_x64__8wekyb3d8bbwe\\Photos.exe",
+        "process_name": "Photos.exe",
+        "window_title": "Фотографии"
+    },
+    "Блокнот": {
+        "keywords": [
+            "блокнот"
+        ],
+        "executable": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsNotepad_11.2604.5.0_x64__8wekyb3d8bbwe\\Notepad\\Notepad.exe",
+        "process_name": "Notepad.exe",
+        "window_title": "Блокнот"
+    },
+    "Whiteboard": {
+        "keywords": [
+            "доску"
+        ],
+        "executable": "C:\\Program Files\\WindowsApps\\Microsoft.Whiteboard_56.20201.588.0_x64__8wekyb3d8bbwe\\MicrosoftWhiteboard\\MicrosoftWhiteboard.exe",
+        "process_name": "MicrosoftWhiteboard.exe",
+        "window_title": "Whiteboard"
+    },
+    "PowerShell": {
+        "keywords": [
+            "терминал"
+        ],
+        "executable": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.24.11321.0_x64__8wekyb3d8bbwe\\WindowsTerminal.exe",
+        "process_name": "WindowsTerminal.exe",
+        "window_title": "PowerShell"
+    },
+    "Часы": {
+        "keywords": [
+            "часы"
+        ],
+        "executable": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+        "process_name": "ApplicationFrameHost.exe",
+        "window_title": "Часы"
+    },
+    "Яндекс.Музыка": {
+        "keywords": [
+            "музыку"
+        ],
+        "executable": "C:\\Windows\\System32\\ApplicationFrameHost.exe",
+        "process_name": "ApplicationFrameHost.exe",
+        "window_title": "Яндекс.Музыка"
     }
 }

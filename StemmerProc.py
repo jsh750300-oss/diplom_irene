@@ -1,18 +1,7 @@
 import json
 from nltk.stem.snowball import SnowballStemmer
-import re
 
 from vacore import VACore
-
-from enum import Enum
-
-class ParseState:
-    P_CMDS = 1
-    EXECUTING_APPS = 2
-    P_APPS = 3
-    EXECUTING_CMDS = 4
-    NOTHING = 5
-
 
 class StemmerProcessor:
 
@@ -49,80 +38,46 @@ class StemmerProcessor:
             for word in keywords:
                 stem = self.stemmer.stem(word.lower())
                 self.app_stem[stem] = word
-    
-    def parse_norm(self, text: str):
-        text_lower = text.lower()
-        text_lower = re.sub(r'[^\w\s]', '', text_lower)
-        words = text_lower.split()
-
-        if words[0] in self.core.voiceAssNames:
         
-            name = words[0]
-            word = words[1:]
+    def split_commands(self, text: str):
+        words = text.split()
 
-            actions = []
+        found = False
+        for s_cmd, o_cmd in self.command_stem.items():
+            for word in words:
+                if word.startswith(s_cmd):
+                    text = text.replace(word, o_cmd)   
+                    found = True
+
+        if not found: return text
+
+        for s_app, o_app in self.app_stem.items():
+            for word in words:
+                if word.startswith(s_app):
+                    text = text.replace(word, o_app)
             
-            for w in word:
-                stem = self.stemmer.stem(w)
 
-                if stem in self.command_stem:
-                    cmd = self.command_stem[stem]
-                    if ('c', cmd) not in actions:
-                        actions.append(('c', cmd))
+        return text
 
-                if stem in self.app_stem:
-                    app = self.app_stem[stem]
-                    if ('a', app) not in actions:
-                        actions.append(('a', app))
+    def get_str(self, text: str):
+        for name in self.core.voiceAssNames:
+            str_without_name = ""
+            if name in text:
+                str_without_name = text.replace(name, "").strip()
+                if str_without_name == "":
+                    self.core.say("слушаю вас")
+                    self.core.context_set(self.core.commands)
+                    
+                    return
+           
+        text = self.split_commands(text)
+        self.core.run_input_str(text)
+           
+                
+            
+    
 
-            cur_c = []
-            cur_a = []
-            state = ParseState.NOTHING
+    
 
-            for type, val in actions:
-                if type == 'a':
-                    match state:
-                        case ParseState.NOTHING:
-                            state = ParseState.P_APPS
-                            cur_a.append(val)
-                        case ParseState.P_APPS:
-                            cur_a.append(val)
-                        case ParseState.P_CMDS:
-                            state = ParseState.EXECUTING_APPS
-                            for cmd in cur_c:
-                                res = ' '.join([name, cmd, val])
-                                self.core.run_input_str(res)
-                        case ParseState.EXECUTING_APPS:
-                            for cmd in cur_c:
-                                res = ' '.join([name, cmd, val])
-                                self.core.run_input_str(res)
-                        case ParseState.EXECUTING_CMDS:
-                            state = ParseState.P_APPS
-                            cur_a = []
-                            cur_a.append(val)
-
-                if type == 'c':
-                    match state:
-                        case ParseState.NOTHING:
-                            state = ParseState.P_CMDS
-                            cur_c.append(val)
-                        case ParseState.P_CMDS:
-                            cur_c.append(val)
-                        case ParseState.P_APPS:
-                            state = ParseState.EXECUTING_CMDS
-                            for app in cur_a:
-                                res = ' '.join([name, val, app])
-                                self.core.run_input_str(res)
-                        case ParseState.EXECUTING_CMDS:
-                            for app in cur_a:
-                                res = ' '.join([name, val, app])
-                                self.core.run_input_str(res)
-                        case ParseState.EXECUTING_APPS:
-                            state = ParseState.P_CMDS
-                            cur_c = []
-                            cur_c.append(val)
-
-                        
-            self.core._update_timers()
 
 

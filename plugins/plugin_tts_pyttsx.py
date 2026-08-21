@@ -67,6 +67,7 @@ def say(core:VACore, text_to_speech:str):
     Проигрывание речи ответов голосового ассистента (без сохранения аудио)
     :param text_to_speech: текст, который нужно преобразовать в речь
     """
+    print("saying 1")
     core.ttsEngine.say(str(text_to_speech))
     core.ttsEngine.runAndWait()
 
@@ -75,5 +76,6 @@ def towavfile(core:VACore, text_to_speech:str,wavfile:str):
     Проигрывание речи ответов голосового ассистента (без сохранения аудио)
     :param text_to_speech: текст, который нужно преобразовать в речь
     """
+    print("saying 2")
     core.ttsEngine.save_to_file(str(text_to_speech),wavfile)
     core.ttsEngine.runAndWait()

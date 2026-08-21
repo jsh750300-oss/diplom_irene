@@ -9,11 +9,11 @@ def start(core):
         "name": "Мои приложения",
         "version": "1.0",
         "commands": {
-            "добавь": register_active_app
+            "добавь приложение|добавь": register_active_app,
+            "удали приложение|удали": remove_app
         }
     }
     return manifest
-
 
 def load_apps():
     if not os.path.exists('apps.json'):
@@ -52,25 +52,39 @@ def get_active_app_info():
 
 def register_active_app(core, phrase):
     apps = load_apps()
-
     info = get_active_app_info()
-
     if not info:
         core.say("Не удалось получить активное окно")
         return "error"
+#TODO: добавить проверку ключевого слова в других приложениях
+    if info["window_title"] in apps:
+        if phrase in apps[info["window_title"]]["keywords"]:
+            core.say("Такое приложение уже существует")
+            return "exists"
+        else: 
+            apps[info["window_title"]]["keywords"].append(phrase)
+            save_apps(apps)
+            core.say(f"К приложению {info['window_title']} добавлено ключевое слово {phrase}")
+            return "keyword_added"
 
-    if phrase in apps:
-        core.say("Такое приложение уже существует")
-        return "exists"
-
-    apps[phrase] = {
+    apps[info["window_title"]] = {
         "keywords": [phrase],
         "executable": info["executable"],
         "process_name": info["process_name"],
         "window_title": info["window_title"]
     }
+    save_apps(apps)
+    core.say(f"Приложение {phrase} добавлено")
 
+def remove_app(core, phrase):
+    apps = load_apps()
+
+    if phrase not in apps:
+        core.say("Такое приложение не найдено")
+        return "not_found"
+
+    del apps[phrase]
     save_apps(apps)
 
-    core.say(f"Приложение {phrase} добавлено")
-    #return "registered"
+    core.say(f"Приложение {phrase} удалено")
+    #return "removed"

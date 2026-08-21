@@ -25,7 +25,7 @@ def start(core:VACore):
 
         "default_options": {
             "modelId": "vosk-model-tts-ru-0.7-multi", # модель
-            "speakerId": 2, # id голоса irina (доступно 0,1,2,3,4)
+            "speakerId": 4, # id голоса irina (доступно 0,1,2,3,4)
             "useGPU": False # не использовать GPU
         },
 

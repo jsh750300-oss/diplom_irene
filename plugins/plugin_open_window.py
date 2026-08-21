@@ -1,7 +1,9 @@
 import os
 import json
 
-import win32gui
+import time
+
+import win32gui, win32con
 
 from .plugin_move_window import get_title, find_window
 
@@ -17,15 +19,18 @@ def start(core):
     return manifest
 
 def open_app(core, phrase:str):
-    window_title = get_title(core, phrase)
-    hwnd = find_window(window_title)
+    
     with open('apps.json', 'r', encoding='utf-8') as f:
         commands_dict = json.load(f)
 
     for app_name, app_data in commands_dict.items():
         if phrase in app_data['keywords']:
+            
+            window_title = get_title(core, phrase)
+            hwnd = find_window(window_title)
 
-            if app_data['process_name'].lower() in os.popen('tasklist').read().lower():
+            if hwnd and app_data['process_name'].lower() in os.popen('tasklist').read().lower():
+                win32gui.ShowWindow(hwnd, win32con.SW_MAXIMIZE)
                 win32gui.SetForegroundWindow(hwnd)
                 core.say("Уже открыто")
                 return
@@ -35,7 +40,7 @@ def open_app(core, phrase:str):
             return 'open'
 
     core.say("Я не знаю такого приложения")
-    return 'not_found'
+    # return 'not_found'
 
 def close_app(core, phrase:str):
     with open('apps.json', 'r', encoding='utf-8') as f:
@@ -44,12 +49,14 @@ def close_app(core, phrase:str):
     for app_name, app_data in commands_dict.items():
         if phrase in app_data['keywords']:
 
+            window_title = get_title(core, phrase)
+            hwnd = find_window(window_title)
+
             if app_data['process_name'].lower() not in os.popen('tasklist').read().lower():
                 core.say("Уже закрыто")
                 return
 
-            process_name = app_data['process_name']
-            os.system(f'taskkill /f /im {process_name}')
+            win32gui.PostMessage(hwnd, win32con.WM_CLOSE, 0, 0)
             core.say("Закрываю")
             return 'close'
 

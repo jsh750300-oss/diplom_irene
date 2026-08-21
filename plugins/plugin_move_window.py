@@ -7,8 +7,8 @@ def start(core):
         "version": "1.0",
         "commands": {
             "сверни": minimize_app,
-            "восстанови|верни|восстановить": restore_app,
-            "разверни|сделай на весь экран": maximize_app,
+            "восстанови|верни": restore_app,
+            "сделай на весь экран|разверни": maximize_app,
             "уменьши": shrink_app
 
         }
@@ -35,6 +35,7 @@ def find_window(window_title):
             title = win32gui.GetWindowText(h)
             if window_title in title:
                 hwnd = h
+                return False
 
     win32gui.EnumWindows(enum_handler, None)
     return hwnd

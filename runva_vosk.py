@@ -16,8 +16,13 @@ mic_blocked = False
 
 def block_mic():
     global mic_blocked
-    #print("Blocking microphone...")
+    # print("Blocking microphone...")
     mic_blocked = True
+
+def unblock_mic():
+    global mic_blocked
+    # print("Unblocking microphone...")
+    mic_blocked = False
 
 # ------------------- vosk ------------------
 if __name__ == "__main__":
@@ -105,6 +110,8 @@ if __name__ == "__main__":
 
             #3*
             nlp = StemmerProcessor()
+            nlp.core.block_mic = block_mic
+            nlp.core.unblock_mic = unblock_mic
 
             # nlp.load_apps("apps.json")
             # nlp.build_stem(core.commands, nlp.apps_data)
@@ -126,7 +133,7 @@ if __name__ == "__main__":
 
                     if voice_input_str != "":
                         #*
-                        nlp.parse_norm(voice_input_str)
+                        nlp.get_str(voice_input_str)
                         # core.run_input_str(voice_input_str,block_mic)
 
 

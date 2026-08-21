@@ -20,6 +20,8 @@ version = "12.3.0"
 
 import logging
 
+import time
+
 logger = logging.getLogger(__name__)
 
 # main VACore class
@@ -32,6 +34,9 @@ class VACore(JaaCore):
         self.timersFuncUpd = [None,None,None,None,None,None,None,None]
         self.timersFuncEnd = [None,None,None,None,None,None,None,None]
         self.timersDuration = [0,0,0,0,0,0,0,0]
+
+        self.block_mic = None
+        self.unblock_mic = None
 
         self.commands = {
         }
@@ -49,6 +54,9 @@ class VACore(JaaCore):
         }
 
         self.fuzzy_processors: Dict[str, tuple[Callable,Callable]] = {
+        }
+
+        self.down_sound = {
         }
 
         # more options
@@ -172,6 +180,10 @@ class VACore(JaaCore):
             for cmd in manifest["ai_tools"].keys():
                 self.ai_tools[cmd] = manifest["ai_tools"][cmd]
 
+        if "down_sound" in manifest:  # process down_sound
+            for cmd in manifest["down_sound"].keys():
+                self.down_sound[cmd] = manifest["down_sound"][cmd]
+
     def stub_online_required(self,core,phrase):
         self.play_voice_assistant_speech(self.plugin_options("core")["replyOnlineRequired"])
 
@@ -252,6 +264,12 @@ class VACore(JaaCore):
 
     def play_voice_assistant_speech(self,text_to_speech:str):
         self.lastSay = text_to_speech
+
+        if callable(self.block_mic):
+            self.block_mic()
+        
+        self.down_sound["down_level"](0.1) 
+
         remoteTTSList = self.remoteTTS.split(",")
 
         self.remoteTTSResult = {}
@@ -266,7 +284,6 @@ class VACore(JaaCore):
                     tts_file = self.get_tts_cache_file(text_to_speech)
                 else:
                     tts_file = self.get_tempfilename()+".wav"
-
                 #print('Temp TTS filename: ', tts_file)
                 if not self.useTTSCache or self.useTTSCache and not os.path.exists(tts_file):
                     self.tts_to_filewav(text_to_speech, tts_file)
@@ -309,10 +326,15 @@ class VACore(JaaCore):
             print("Текущий remoteTTSList: {}".format(remoteTTSList))
             print("Ожидаемый remoteTTS (например): 'none'")
 
-
+        
+        self.down_sound["restore_level"]()  
+        if callable(self.unblock_mic):
+            self.unblock_mic()
 
     def say(self,text_to_speech:str): # alias for play_voice_assistant_speech
         self.play_voice_assistant_speech(text_to_speech)
+
+        
 
     def say2(self,text_to_speech:str): # озвучивает через второй движок
         if self.ttss[self.ttsEngineId2][1] != None:
@@ -494,6 +516,17 @@ class VACore(JaaCore):
                     next_context = context[keyall]
                     self.execute_next(rest_phrase, next_context)
                     return
+                
+            if self.context == None and self.plugin_options("plugin_ai") and self.plugin_options("plugin_ai").get("is_active"):
+                try:
+                    import importlib
+                    plugin_ai = importlib.import_module("plugins.plugin_ai")
+                    plugin_ai.parse(self, command)
+                    return
+                except Exception as e:
+                    logger.exception("plugin_ai fallback failed: %s", e)
+
+                self.say(self.plugin_options("core")["replyNoCommandFound"])
 
             if is_first_call and ("ai" in self.plugin_types): # разрешены плагины ИИ
                 res_code, res = self.call_ai_tools(command)
@@ -679,8 +712,7 @@ class VACore(JaaCore):
 
                         # running some cmd before run cmd
                         if func_before_run_cmd != None:
-                            func_before_run_cmd()
-
+                            func_before_run_cmd()                   
 
                         #context = self.context
                         #self.context_clear()
@@ -715,6 +747,8 @@ class VACore(JaaCore):
         self.contextTimerLastDuration = duration
         self.contextTimer = Timer(duration,self._context_clear_timer)
 
+        self.down_sound["down_level"](0.1)
+
         remoteTTSList = self.remoteTTS.split(",")
         if self.contextRemoteWaitForCall and ("saytxt" in remoteTTSList or "saywav" in remoteTTSList):
             pass # wait for run context timer
@@ -726,11 +760,15 @@ class VACore(JaaCore):
     #def _timer_context
     def _context_clear_timer(self):
         print("Context cleared after timeout")
+
+        # self.down_sound["restore_level"]()
+
         self.contextTimer = None
         self.context_clear()
 
     def context_clear(self):
         self.context = None
+        self.down_sound["restore_level"]()
         if self.contextTimer != None:
             self.contextTimer.cancel()
             self.contextTimer = None
